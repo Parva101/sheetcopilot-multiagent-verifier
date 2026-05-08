@@ -1,0 +1,41 @@
+check_result_each_repeat:
+  1:
+    action_cnt_list: 7, 8
+    checked_list: 1_BoomerangSales, 2_EasyGDPBreakdown
+    checked_list_by_cate:
+      Charts: 1_BoomerangSales, 2_EasyGDPBreakdown
+      Entry and manipulation: 1_BoomerangSales, 2_EasyGDPBreakdown
+      Formula: 1_BoomerangSales
+      Management: 2_EasyGDPBreakdown
+      Pivot Table: 1_BoomerangSales
+    error_log: []
+    eval_results:
+      A50_norm: 0.9444444444444444
+      A90_norm: 0.9888888888888889
+      A_mean: 7.5
+      Charts Exec & Pass: 2/2 & 2/2
+      Entry and manipulation Exec & Pass: 2/2 & 2/2
+      Exec@1: 1.0
+      Formula Exec & Pass: 1/1 & 1/1
+      Management Exec & Pass: 1/1 & 1/1
+      Pass@1: 1.0
+      Pivot Table Exec & Pass: 1/1 & 1/1
+      Total: 2
+    exec_success_list: 1_BoomerangSales, 2_EasyGDPBreakdown
+    exec_success_list_by_cate:
+      Charts: 1_BoomerangSales, 2_EasyGDPBreakdown
+      Entry and manipulation: 1_BoomerangSales, 2_EasyGDPBreakdown
+      Formula: 1_BoomerangSales
+      Management: 2_EasyGDPBreakdown
+      Pivot Table: 1_BoomerangSales
+    gt_min_action_cnt_list: 7, 9
+    matched_gt_lst:
+    - 2_BoomerangSales_gt1.xlsx
+    - 1_EasyGDPBreakdown_gt1.xlsx
+    success_list: 1_BoomerangSales, 2_EasyGDPBreakdown
+    success_list_by_cate:
+      Charts: 1_BoomerangSales, 2_EasyGDPBreakdown
+      Entry and manipulation: 1_BoomerangSales, 2_EasyGDPBreakdown
+      Formula: 1_BoomerangSales
+      Management: 2_EasyGDPBreakdown
+      Pivot Table: 1_BoomerangSales

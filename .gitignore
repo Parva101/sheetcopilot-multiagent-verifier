@@ -1,0 +1,10 @@
+.env
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+agent/results*/
+agent/runlogs/
+*.tmp
+~$*.xlsx

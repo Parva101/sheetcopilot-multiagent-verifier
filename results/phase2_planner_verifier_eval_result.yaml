@@ -1,0 +1,60 @@
+check_result_each_repeat:
+  1:
+    action_cnt_list: 7, 8, 0, 2, 3
+    checked_list: 1_BoomerangSales, 2_BoomerangSales, 3_DemographicProfile, 4_DemographicProfile,
+      5_EasyGDPBreakdown, 6_EasyGDPBreakdown, 7_Invoices, 8_Invoices, 9_PricingTable,
+      10_PricingTable, 11_XYScatterPlot, 12_XYScatterPlot
+    checked_list_by_cate:
+      Charts: 1_BoomerangSales, 2_BoomerangSales, 4_DemographicProfile, 5_EasyGDPBreakdown,
+        11_XYScatterPlot
+      Entry and manipulation: 1_BoomerangSales, 2_BoomerangSales, 4_DemographicProfile,
+        5_EasyGDPBreakdown, 6_EasyGDPBreakdown, 9_PricingTable, 10_PricingTable, 12_XYScatterPlot
+      Formatting: 7_Invoices, 8_Invoices
+      Formula: 1_BoomerangSales, 2_BoomerangSales, 9_PricingTable, 10_PricingTable,
+        12_XYScatterPlot
+      Management: 3_DemographicProfile, 5_EasyGDPBreakdown
+      Pivot Table: 1_BoomerangSales, 2_BoomerangSales, 4_DemographicProfile, 6_EasyGDPBreakdown
+    error_log: []
+    eval_results:
+      A50_norm: 1.0
+      A90_norm: 1.3
+      A_mean: 4.0
+      Charts Exec & Pass: 5/5 & 2/5
+      Entry and manipulation Exec & Pass: 8/8 & 4/8
+      Exec@1: 1.0
+      Formatting Exec & Pass: 2/2 & 1/2
+      Formula Exec & Pass: 5/5 & 3/5
+      Management Exec & Pass: 2/2 & 1/2
+      Pass@1: 0.4166666666666667
+      Pivot Table Exec & Pass: 4/4 & 1/4
+      Total: 12
+    exec_success_list: 1_BoomerangSales, 2_BoomerangSales, 3_DemographicProfile, 4_DemographicProfile,
+      5_EasyGDPBreakdown, 6_EasyGDPBreakdown, 7_Invoices, 8_Invoices, 9_PricingTable,
+      10_PricingTable, 11_XYScatterPlot, 12_XYScatterPlot
+    exec_success_list_by_cate:
+      Charts: 1_BoomerangSales, 2_BoomerangSales, 4_DemographicProfile, 5_EasyGDPBreakdown,
+        11_XYScatterPlot
+      Entry and manipulation: 1_BoomerangSales, 2_BoomerangSales, 4_DemographicProfile,
+        5_EasyGDPBreakdown, 6_EasyGDPBreakdown, 9_PricingTable, 10_PricingTable, 12_XYScatterPlot
+      Formatting: 7_Invoices, 8_Invoices
+      Formula: 1_BoomerangSales, 2_BoomerangSales, 9_PricingTable, 10_PricingTable,
+        12_XYScatterPlot
+      Management: 3_DemographicProfile, 5_EasyGDPBreakdown
+      Pivot Table: 1_BoomerangSales, 2_BoomerangSales, 4_DemographicProfile, 6_EasyGDPBreakdown
+    gt_min_action_cnt_list: 7, 9, 1, 2, 2
+    matched_gt_lst:
+    - 2_BoomerangSales_gt1.xlsx
+    - 1_EasyGDPBreakdown_gt1.xlsx
+    - 1_Invoices_gt4.xlsx
+    - 5_PricingTable_gt1.xlsx
+    - 4_XYScatterPlot_gt1.xlsx
+    success_list: 2_BoomerangSales, 5_EasyGDPBreakdown, 7_Invoices, 10_PricingTable,
+      12_XYScatterPlot
+    success_list_by_cate:
+      Charts: 2_BoomerangSales, 5_EasyGDPBreakdown
+      Entry and manipulation: 2_BoomerangSales, 5_EasyGDPBreakdown, 10_PricingTable,
+        12_XYScatterPlot
+      Formatting: 7_Invoices
+      Formula: 2_BoomerangSales, 10_PricingTable, 12_XYScatterPlot
+      Management: 5_EasyGDPBreakdown
+      Pivot Table: 2_BoomerangSales
