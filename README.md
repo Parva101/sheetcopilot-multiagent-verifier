@@ -1,8 +1,8 @@
 # SheetCopilot Multi-Agent Verifier
 
-Course-project extension of **SheetCopilot** for spreadsheet control from natural-language instructions. The original SheetCopilot agent plans and executes one custom Excel action at a time. This repo adds a second LLM agent that verifies each planned action before it is executed.
+Course-project extension of **SheetCopilot** for spreadsheet control from natural-language instructions, shared publicly for reproducibility and reuse. This repository keeps the original custom Excel action interface and adds an improved planner-verifier system that checks each planned action before it is executed.
 
-This is intentionally framed conservatively: the planner-verifier system improves over the same-subset direct Phase 2 baseline in this repository, but it does **not** beat the imported historical Phase 1 baseline on `Pass@1`.
+The main comparison is between a SheetCopilot-style baseline with the verifier disabled and the improved planner-verifier system, both run on the original SheetCopilot benchmark.
 
 ## Problem
 
@@ -31,7 +31,7 @@ The original control loop is a state machine:
 
 The LLM does not call raw Excel APIs directly. It selects from a fixed custom action space in `agent/config/API_document.yaml`; the Python backend in `agent/Agent/xwAPI.py` executes those actions with Excel COM automation.
 
-## Phase 2 Extension
+## Improved System
 
 This repo adds a **planner + verifier** architecture:
 
@@ -67,21 +67,13 @@ Additional deterministic guardrails:
 
 ## Results
 
-Metrics are copied from local evaluation artifacts and summarized in `results/metrics_summary.csv`.
+Full 221-task benchmark run with `gpt-5.4-nano`. Both rows use the configs in this repository and the same benchmark split.
 
 | Setting | Total | Exec@1 | Pass@1 | Passed Tasks | Interpretation |
 |---|---:|---:|---:|---:|---|
-| Imported Phase 1 baseline | 12 | 83.33% | 50.00% | 6 | Historical artifact from Phase 1 logs. Not a same-run Phase 2 comparison. |
-| Phase 2 direct baseline | 12 | 100.00% | 25.00% | 3 | Same 12-task subset, verifier disabled. |
-| Phase 2 planner + verifier | 12 | 100.00% | 41.67% | 5 | Same 12-task subset, verifier enabled. |
-| Smoke direct baseline | 2 | 100.00% | 0.00% | 0 | Two-task smoke subset, verifier disabled. |
-| Smoke planner + verifier | 2 | 100.00% | 100.00% | 2 | Two-task smoke subset, verifier enabled. |
-
-The honest claim supported by these artifacts:
-
-- The planner-verifier architecture improved `Pass@1` over the same-subset Phase 2 direct baseline by **+16.67 percentage points**.
-- It preserved `Exec@1 = 100%` on that subset.
-- It did **not** exceed the imported Phase 1 baseline `Pass@1` of `50.00%`.
+| Baseline | 221 | 91.86% | 23.53% | 52 | SheetCopilot-style planner/executor loop with the verifier disabled; 203 tasks executed successfully. |
+| Improved planner + verifier | 221 | 93.21% | 41.63% | 92 | Verifier enabled; 206 tasks executed successfully and 92 passed the ground-truth checks. |
+| Improvement | 221 | +1.35 pts | +18.10 pts | +40 | Difference between the two rows above. |
 
 ## Metrics
 
@@ -98,17 +90,11 @@ agent/
   main.py                # Run agent on a task spreadsheet
   evaluation.py          # Compare generated workbooks to ground truth
 dataset/
-  dataset_phase2_12tasks.xlsx
-  dataset_phase2_smoke.xlsx
-  task_sheets/           # Source workbooks needed by the included subset
-  task_sheet_answers_v2/ # Ground-truth workbooks and check YAMLs for included subset
-results/
-  *_eval_result.yaml     # Evaluation artifacts
-  metrics_summary.csv
+  dataset.xlsx           # Original SheetCopilot benchmark task metadata
+  task_sheets/           # Original source workbooks
+  task_sheet_answers_v2/ # Ground-truth workbooks and check YAMLs
 scripts/
-  run_smoke_ab.py
   compare_eval.py
-  make_phase2_subset.py
 ```
 
 ## Local Setup
@@ -121,7 +107,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Set your API key in the shell:
+Set your API key in the shell, or copy `.env.example` to `.env` and set the same variables there:
 
 ```powershell
 $env:OPENAI_API_KEY = "your_openai_api_key_here"
@@ -130,60 +116,40 @@ $env:OPENAI_API_KEY = "your_openai_api_key_here"
 Optional model override:
 
 ```powershell
-$env:OPENAI_MODEL = "gpt-4o-mini"
+$env:OPENAI_MODEL = "gpt-5.4-nano"
 ```
 
-The YAML configs intentionally contain no API keys. Do not commit `.env` files or generated `exp_config.yaml` files.
+## Dataset
 
-## Run Smoke A/B
+The original SheetCopilot benchmark data needed for reproduction is included under `dataset/`:
 
-```powershell
-python scripts/run_smoke_ab.py
+```text
+dataset/
+  dataset.xlsx
+  task_sheets/
+  task_sheet_answers_v2/
 ```
 
-This runs:
-
-```powershell
-cd agent
-python main.py -c config/config_smoke_baseline.yaml
-python evaluation.py -c config/config_smoke_baseline.yaml
-python main.py -c config/config_smoke_phase2.yaml
-python evaluation.py -c config/config_smoke_phase2.yaml
-cd ..
-```
-
-## Run Full 12-Task Subset
+## Run Full Benchmark
 
 ```powershell
 cd agent
-python main.py -c config/config_baseline_12tasks.yaml
-python evaluation.py -c config/config_baseline_12tasks.yaml
-python main.py -c config/config_phase2.yaml
-python evaluation.py -c config/config_phase2.yaml
+python main.py -c config/config_baseline.yaml
+python evaluation.py -c config/config_baseline.yaml
+python main.py -c config/config_improved.yaml
+python evaluation.py -c config/config_improved.yaml
 cd ..
-```
 
-Compare freshly generated eval files:
-
-```powershell
 python scripts/compare_eval.py `
-  --baseline agent/results_phase2_baseline/eval_result.yaml `
-  --phase2 agent/results_phase2_verifier/eval_result.yaml
-```
-
-Compare included result artifacts:
-
-```powershell
-python scripts/compare_eval.py `
-  --baseline results/phase2_direct_baseline_eval_result.yaml `
-  --phase2 results/phase2_planner_verifier_eval_result.yaml
+  --baseline agent/results_baseline/eval_result.yaml `
+  --improved agent/results_improved/eval_result.yaml
 ```
 
 ## Reproducibility Notes
 
-- The included result files are artifacts from a local course experiment.
+- The full benchmark dataset is included under `dataset/`.
 - LLM calls use stochastic decoding (`temperature: 1.0`), so exact task-level results can vary.
-- The sanitized configs default to `gpt-4o-mini` for accessibility. Use `OPENAI_MODEL` or edit YAML configs if you want to use another OpenAI-compatible model.
+- The sanitized configs default to `gpt-5.4-nano`. Use `OPENAI_MODEL` or edit YAML configs if you want to use another OpenAI-compatible model.
 - Excel COM behavior can vary by local Excel version and Windows environment.
 
 ## Citation
@@ -201,4 +167,4 @@ Original SheetCopilot paper:
 
 ## License
 
-This repository includes the GPL-3.0 license from the local SheetCopilot codebase. See `LICENSE` and `NOTICE.md`.
+This repository preserves the GPL-3.0 license from the SheetCopilot codebase. See `LICENSE` and `NOTICE.md`.

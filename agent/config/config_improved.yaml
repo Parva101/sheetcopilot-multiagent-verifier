@@ -1,0 +1,58 @@
+path:
+  source_path: ../dataset/task_sheets
+  save_path: ./results_improved
+  task_path: ../dataset/dataset.xlsx
+  gt_path: ../dataset/task_sheet_answers_v2
+
+worker: 1
+repeat: 1
+task_timeout_seconds: 1200
+
+Agent:
+  API_backend: 'xw'
+  APP_backend: 'excel'
+  prompt_path: config/prompt.yaml
+  api_doc_path: config/API_document.yaml
+  use_doc_in_syspromt: false
+  use_ext_doc: true
+  use_same_LLM: false
+  use_oracle_API_doc: false
+  add_example_data2feedback: false
+
+  enable_step_verifier: true
+  verifier_max_retries: 2
+  history_window: 6
+  step_trace_window: 10
+  sheet_state_max_chars: 2800
+
+  max_cycle_times: 20
+  max_error_count: 60
+
+  ChatGPT_1:
+    model_name: 'gpt-5.4-nano'
+    prompt_format: gpt-chat-prompt
+    max_total_tokens: 128000
+    max_new_tokens: 512
+    topk: 0
+    temperature: 1.0
+    timeout: 30
+    max_retries: 5
+    sleep_time: 5
+    api_base: https://api.openai.com/v1
+    api_keys: []
+
+  ChatGPT_2:
+    model_name: 'gpt-5.4-nano'
+    prompt_format: gpt-chat-prompt
+    max_total_tokens: 128000
+    max_new_tokens: 256
+    topk: 0
+    temperature: 1.0
+    timeout: 30
+    max_retries: 5
+    sleep_time: 5
+    api_base: https://api.openai.com/v1
+    api_keys: []
+
+  StepVerifier:
+    temperature: 1.0

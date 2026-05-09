@@ -1,10 +1,47 @@
+# Default: ignore new untracked local files unless they are part of the public,
+# reproducible SheetCopilot baseline / planner-verifier codebase.
+*
+!*/
+
+# Repo metadata and docs.
+!.env.example
+!.gitattributes
+!.gitignore
+!LICENSE
+!NOTICE.md
+!README.md
+!requirements.txt
+
+# Source code.
+!agent/**/*.py
+!agent/config/API_document.yaml
+!agent/config/config_baseline.yaml
+!agent/config/config_improved.yaml
+!agent/config/prompt.yaml
+
+# Reproduction scripts.
+!scripts/compare_eval.py
+
+# Original SheetCopilot benchmark data required for reproduction.
+!dataset/dataset.xlsx
+!dataset/task_sheets/**
+!dataset/task_sheet_answers_v2/**
+
+# Sensitive, generated, or machine-local artifacts.
 .env
-*.log
-__pycache__/
-*.py[cod]
+.env.*
+!.env.example
 .venv/
 venv/
-agent/results*/
-agent/runlogs/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.log
 *.tmp
 ~$*.xlsx
+2305.19308v2.pdf
+agent/config/config_full_*_221.yaml
+agent/results*/
+agent/runlogs/
+results/
+scripts/*.ps1
